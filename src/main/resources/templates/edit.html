@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <Link href="/main.css" rel="stylesheet">
+</head>
+<body>
+
+<div th:replace="~{ nav.html::navbar }"></div>
+
+
+<form th:action="@{ '/editnow/' + ${item.id} }" method="POST">
+    <input name="id" th:value="${item.id}" readonly>
+    <input name="title" th:value="${item.title}">
+    <input name="price" th:value="${item.price}">
+    <button type="submit">수정</button>
+</form>
+
+</body>
+</html>

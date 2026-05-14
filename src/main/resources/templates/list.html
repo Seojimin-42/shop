@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <Link href="/main.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div th:replace="~{ nav.html::navbar }"></div>
+
+    <form action = "/search" method="GET">
+        <input name="searchText" style="display : inline" th:value="${searchText}" placeholder="검색어 입력">
+        <button>검색</button>
+    </form>
+
+    <div th:if="${message != null}">
+        <p th:text="${message}"></p>
+    </div>
+
+    <div class="card" th:each="i : ${items}">
+        <img src="https://placehold.co/300">
+        <div>
+            <h4 th:text="${i.title}">셔츠</h4>
+            <a th:href="@{ '/detail/' + ${i.id} }">링크</a>
+            <h4 th:text="${i.price + '원'}">100원</h4>
+            <a th:href="@{ '/edit/' + ${i.id} }">✏️</a>
+            <span th:onclick="fetch('/delete?id=[[${i.id}]]', {method : 'DELETE' })
+                .then(r => r.text())
+                .then(() => {
+                    location.reload(); <!-- 브라우저 새로고침 !-->
+                    console.log(a);
+                })
+            ">✂️</span>
+        </div>
+    </div>
+
+<!--    <div>-->
+<!--        <th:block th:each="pageNum : ${#numbers.sequence(1, items.totalPages)}">-->
+<!--            <a th:href="@{/list/page/{abc}(abc=${pageNum})}" th:text="${pageNum}"></a>-->
+<!--        </th:block>-->
+<!--    </div>-->
+
+<!--    <input type="file" onchange="getURL(this)">-->
+<!--    <img src="">-->
+
+<!--    <script>-->
+<!--        async function getURL(e) {-->
+<!--            let name = encodeURIComponent(e.files[0].name)-->
+<!--            let result = await fetch('/presigned-url?filename=' + name)-->
+<!--            result = await result.text()-->
+
+<!--            let 결과 = await fetch(result, {-->
+<!--                method : 'PUT',-->
+<!--                body : e.files[0]-->
+<!--            })-->
+
+<!--            console.log(결과)-->
+<!--            console.log(결과.url.split("?")[0])-->
+
+<!--            if(결과.ok){-->
+<!--                document.querySelector('img').src = 결과.url.split("?")[0]-->
+<!--            }-->
+<!--        }-->
+
+<!--    </script>-->
+
+
+</body>
+
+</html>

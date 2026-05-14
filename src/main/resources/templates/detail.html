@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><!doctype html>
+        <html lang="en">
+        <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>Document</title>
+    <link href="/main.css" rel="stylesheet">
+
+</head>
+<body>
+
+<div th:replace="~{ nav.html::navbar }"></div>
+
+<div class="detail">
+    <h4>상세페이지</h4>
+    <img src="https://placehold.co/300">
+    <h4 th:text ="${item.title}"></h4>
+    <p th:text="${item.price + '원'}"></p>
+</div>
+
+<form action="/order" method="POST">
+    <input name="title" th:value="${item.title}">
+    <input name="price" th:value="${item.price}">
+    <input name="count" placeholder="개수" type="number">
+    <button style="text-align: center">구매</button>
+</form>
+
+<form action="/comment" method="POST">
+    <input name="content" style="display : inline" placeholder="댓글 입력">
+    <input name="parent" th:value="${item.id}" style="display : none">
+    <button type="submit">전송</button>
+</form>
+
+<ul>
+    <th:block th:each="comment : ${comments}">
+        <li>
+            <p th:text="${comment.content}"></p>
+            <p>작성자: <span th:text="${comment.username}"></span></p>
+        </li>
+    </th:block>
+</ul>
+</body>
+
+</html>

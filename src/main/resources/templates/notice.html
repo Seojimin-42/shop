@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #dddddd; <!-- 1픽셀 실선 회색 -->
+            padding: 8px; <!-- 안쪽 여백을 8픽셀 -->
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+
+</head>
+
+<body>
+<table>
+
+<thead>
+<tr>
+    <th>id</th>
+    <th>글제목</th>
+    <th>날짜</th>
+</tr>
+</thead>
+
+<tbody>
+<tr th:each="i : ${notices}">
+    <td th:text="${i.id}"></td>
+    <td th:text="${i.title}"></td>
+    <td th:text="${i.date}"></td>
+</tr>
+</tbody>
+
+</table>
+
+</body>
+</html>

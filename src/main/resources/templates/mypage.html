@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title><!doctype html>
+        <html lang="en">
+        <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>Document</title>
+    <Link href="/main.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div th:replace="~{ nav.html::navbar }"></div>
+
+<h4>마이페이지 입니다.</h4>
+
+<div sec:authentication="principal"></div>
+<span sec:authentication="principal"></span>
+<div sec:authorize="isAuthenticated()">
+    <a href="/logout">로그아웃</a>
+</div>
+
+<h4>이 유저는 일반유저 권한임</h4>
+
+</body>
+
+</html>
